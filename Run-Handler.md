@@ -1,7 +1,3 @@
-# Run Handler
-
-
-
 The run handler is designed to extend to already existing mlflow api with convenience functions.
 Like the experiment handler, the constructor supports parameters for an already created client or an
 url to connect to a mlflow server instance.
