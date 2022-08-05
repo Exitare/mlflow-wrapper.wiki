@@ -1,15 +1,23 @@
 The experiment handler is designed to provide helper functions for handling experiments
 
 
+To create an Experiment Handler instance, multiple options are possible.
+
 ```
 from mlflow_wrapper.experiment_handler import ExperimentHandler
 
+# Connect to local mlflow server
 exp_handler: ExperimentHandler = ExperimentHandler()
-```
 
-This example will connect to your local mlflow instance listening on 127.0.0.1:5000.  
-However, the constructor provides option for either a mlflow client (that is already setup properly) 
-or another url to connect to. Providing a client will always override the provided URL.
+
+# Connect to a remote server
+exp_handler: ExperimentHandler = ExperimentHandler(tracking_url="https://your-tracking-url.com")
+
+# Use a client
+
+client = MlflowClient()
+exp_handler: ExperimentHandler = ExperimentHandler(client = client)
+```
 
 
 ### Create an experiment
