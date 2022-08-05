@@ -1,3 +1,4 @@
+The upload handler provides functionality to upload files (artifacts) to the mlflow tracking server.   
 To create an instance of an upload handler:
 
 ```
