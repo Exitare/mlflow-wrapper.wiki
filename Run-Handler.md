@@ -12,9 +12,7 @@ run_handler: RunHandler = RunHandler()
 This function is included for completeness. Mlflows api offers this function as well.
 
 ```
-get_run_by_id(self, experiment_id: str, run_id: str) -> Optional[Run]:
-
-run:Run = run_handler.get_run_by_id(expiremnt_id, run_id)
+run:Run = run_handler.get_run_by_id(experiment_id: str, run_id: str)
 
 ```
 
@@ -28,7 +26,7 @@ If the parent run id is provided, only a run that matches the name inside the pa
 
 
 ```
-run_id: str = get_run_id_by_name(self, experiment_id: str, run_name: str, parent_run_id: str = None)
+run_id: str = run_handler.get_run_id_by_name(self, experiment_id: str, run_name: str, parent_run_id: str = None)
 
 ```
 
