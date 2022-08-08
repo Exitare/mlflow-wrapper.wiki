@@ -46,7 +46,9 @@ Returns a list of runs, containing both parent run and all related child runs.
 If no run is found, returns an empty list
 
 ```
-runs: List = run_handler.get_run_and_child_runs(self, experiment_id: str, run_name: str) -> List:
+get_run(self, experiment_id: str, run_name: str, include_children: bool = True) -> List:
+
+runs: List = run_handler.get_run(self, experiment_id: str, run_name: str)
 ```
 
 ### Delete parent and child runs
@@ -55,7 +57,10 @@ Mlflow allows to delete runs. However, if the parent run is deleted, the childre
 This function offers the ability to delete all runs for a given parent run.
 
 ```
-run_handler.delete_runs_and_child_runs(self, experiment_id: str, run_name: str)
+delete_run(self, experiment_id: str, run_name: str, delete_children: bool = True)
+
+
+run_handler.delete_run(self, experiment_id: str, run_name: str)
 ```
 
 
