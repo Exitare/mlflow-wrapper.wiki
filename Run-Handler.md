@@ -51,6 +51,21 @@ get_run(self, experiment_id: str, run_name: str, include_children: bool = True) 
 runs: List = run_handler.get_run(self, experiment_id: str, run_name: str)
 ```
 
+
+### Get run by metrics
+
+Supports 3 modes. Min, Max, and None.
+Min: Returns the given run where the metric is minimal. If no runs with the particular metric exist, None will be returned.
+Max: Returns the given run where the metric is at its maximum.f no runs with the particular metric exist, None will be returned.
+None: Returns the first run that is encountered with the specified metric. If none is found, returns None
+
+```
+get_run_by_metric(self, experiment_id: str, metric: str, mode: str = None) -> Optional[Run]
+
+metric_run: Run = run_handler.get_run_by_metric(experiment_id=experiment_id, metric="Test Metric", mode=mode)
+
+```
+
 ### Delete parent and child runs
 
 Mlflow allows to delete runs. However, if the parent run is deleted, the children runs are not deleted.
